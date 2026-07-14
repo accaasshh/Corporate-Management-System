@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC  | Enterprise Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-navy: #0A1128;
+            --secondary-navy: #1C2541;
+            --accent-gold: #F59E0B;
+            --accent-gold-hover: #D97706;
+            --bg-subtle: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --card-bg: #FFFFFF;
+            --success: #10B981;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-subtle);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--primary-navy);
+            color: #FFFFFF;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 3px solid var(--accent-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-container { display: flex; align-items: center; gap: 14px; }
+        
+        .brand-logo-frame {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .brand-logo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 2px;
+        }
+        
+        .logo-placeholder-header {
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(135deg, var(--accent-gold), #FBBF24);
+            border-radius: 3px;
+            transform: rotate(45deg);
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #FFFFFF; }
+        .brand-subtitle { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: var(--accent-gold); text-transform: uppercase; margin-top: 2px; }
+        
+        .user-status-area { position: relative; display: flex; align-items: center; }
+        
+        .profile-badge-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+        .profile-badge-trigger:hover { background: rgba(255, 255, 255, 0.08); }
+        
+        .avatar-circle {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-gold), #FCD34D);
+            color: var(--primary-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .profile-meta { display: flex; flex-direction: column; text-align: right; }
+        .profile-name { font-size: 13px; font-weight: 600; color: #FFFFFF; }
+        .profile-role { font-size: 11px; color: #94A3B8; font-weight: 500; }
+
+        .profile-dropdown-menu {
+            position: absolute;
+            top: 52px;
+            right: 0;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            width: 280px;
+            padding: 16px;
+            z-index: 1000;
+            display: none;
+        }
+        .profile-dropdown-menu.active { display: block; }
+        
+        .dropdown-form-title { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; }
+
+        .auth-wrapper { max-width: 440px; width: 100%; margin: auto; padding: 40px 20px; flex: 1; display: flex; align-items: center; justify-content: center; }
+        .auth-card { background: var(--card-bg); padding: 40px; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.04); border: 1px solid var(--border-color); width: 100%; position: relative; }
+        
+        .auth-logo-center { display: flex; justify-content: center; margin-bottom: 24px; }
+        .auth-logo-container {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #F8FAFC, #FFFFFF);
+            border: 2px solid var(--border-color);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.03);
+            overflow: hidden;
+        }
+        .auth-logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+        }
+        .auth-logo-fallback {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-gold), #FBBF24);
+            border-radius: 6px;
+            transform: rotate(45deg);
+        }
+
+        .auth-card h2 { color: var(--text-dark); font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 28px; letter-spacing: -0.5px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: var(--secondary-navy); }
+        .form-group input, .form-group select { width: 100%; padding: 11px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; color: var(--text-dark); outline: none; transition: border 0.2s, box-shadow 0.2s; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12); }
+        
+        .primary-btn { width: 100%; background: var(--primary-navy); color: #FFFFFF; padding: 13px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .primary-btn:hover { background: var(--accent-gold); }
+        .auth-toggle-link { text-align: center; margin-top: 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; text-decoration: none; font-weight: 500; display: block; }
+        .auth-toggle-link:hover { color: var(--text-dark); text-decoration: underline; }
+
+        .dashboard-container { max-width: 1240px; width: 100%; margin: 32px auto; padding: 0 20px; flex: 1; }
+        
+        .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+        .metric-box { background: var(--card-bg); padding: 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.01); text-align: left; border: 1px solid var(--border-color); border-left: 4px solid var(--secondary-navy); }
+        .metric-box.present { border-left-color: var(--success); }
+        .metric-box.late { border-left-color: var(--accent-gold); }
+        .metric-box.leave { border-left-color: var(--info); }
+        .metric-title { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .metric-val { font-size: 26px; font-weight: 700; color: var(--text-dark); margin-top: 4px; }
+
+        .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+        .card { background: var(--card-bg); border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.01); border: 1px solid var(--border-color); }
+        .card h3 { margin-top: 0; color: var(--text-dark); font-size: 16px; font-weight: 700; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+        
+        .clock-display { font-size: 38px; font-weight: 800; color: var(--primary-navy); text-align: center; margin: 24px 0; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+        .btn-row { display: flex; gap: 12px; }
+        .action-btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; color: white; transition: opacity 0.2s; }
+        .action-btn:hover { opacity: 0.9; }
+        .btn-in { background-color: var(--success); }
+        .btn-out { background-color: var(--danger); }
+        
+        .table-responsive { overflow-x: auto; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); padding: 20px; margin-bottom: 32px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background-color: var(--bg-subtle); color: var(--text-dark); padding: 12px 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-color); }
+        td { padding: 14px 16px; border-bottom: 1px solid var(--border-color); font-size: 14px; color: var(--text-dark); }
+        
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .badge-present { background: #DCFCE7; color: #15803D; }
+        .badge-late { background: #FEF3C7; color: #B45309; }
+        .badge-leave { background: #DBEAFE; color: #1D4ED8; }
+        
+        .btn-approve { background: var(--success); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .logout-menu-btn { width: 100%; text-align: center; background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; margin-top: 14px; transition: all 0.2s; }
+        .logout-menu-btn:hover { background: var(--danger); color: white; }
+        
+        .hidden-view { display: none !important; }
+
+        footer {
+            background-color: var(--primary-navy);
+            color: #FFFFFF;
+            padding: 32px 24px 16px 24px;
+            margin-top: auto;
+            border-top: 4px solid var(--secondary-navy);
+        }
+        .footer-directory-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-col h4 {
+            color: var(--accent-gold);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .footer-col p {
+            font-size: 13px;
+            color: #94A3B8;
+            line-height: 1.6;
+        }
+        .footer-col a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-col a:hover {
+            color: var(--accent-gold);
+            text-decoration: underline;
+        }
+        .footer-meta-row {
+            max-width: 1200px;
+            margin: 16px auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .footer-stamp-area { display: flex; align-items: center; gap: 8px; }
+        .footer-stamp-logo { max-height: 18px; filter: grayscale(1) opacity(0.5); }
+
+        @media (max-width: 900px) {
+            .grid-layout { grid-template-columns: 1fr; gap: 20px; }
+            .footer-directory-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 12px 16px; }
+            .brand-title { font-size: 18px; }
+            .profile-meta { display: none; }
+            .metric-grid { grid-template-columns: 1fr; gap: 10px; }
+            .footer-directory-grid { grid-template-columns: 1fr; gap: 16px; }
+            .footer-meta-row { flex-direction: column; gap: 10px; text-align: center; }
+            .auth-card { padding: 30px 20px; }
+            th, td { padding: 10px 12px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-container">
+            <div class="brand-logo-frame">
+                <img src="/logo.png" onerror="this.style.display='none'; document.getElementById('fbLogoHeader').classList.remove('hidden-view');" alt="">
+                <div id="fbLogoHeader" class="logo-placeholder-header hidden-view"></div>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">DC</span>
+                <span class="brand-subtitle">Ventures Retail LLP</span>
+            </div>
+        </div>
+        
+        <div class="user-status-area hidden-view" id="headerProfile">
+            <div class="profile-badge-trigger" onclick="toggleProfileDropdown(event)">
+                <div class="profile-meta">
+                    <span class="profile-name" id="welcomeTextName">Employee</span>
+                    <span class="profile-role" id="welcomeTextRole">Corporate Member</span>
+                </div>
+                <div class="avatar-circle" id="avatarInitials">EM</div>
+            </div>
+            
+            <div class="profile-dropdown-menu" id="profileMenuDropdown">
+                <div class="dropdown-form-title">Security Settings</div>
+                <form onsubmit="handleChangePassword(event)">
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label style="font-size:11px;">Current Password</label>
+                        <input type="password" id="oldPass" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label style="font-size:11px;">New Password</label>
+                        <input type="password" id="newPass" required>
+                    </div>
+                    <button type="submit" class="primary-btn" style="padding:8px; font-size:12px;">Update Password</button>
+                </form>
+                <button class="logout-menu-btn" onclick="uiLogout()">Sign Out of Portal</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="auth-wrapper" id="authScreen">
+        <div class="auth-card">
+            <div class="auth-logo-center">
+                <div class="auth-logo-container">
+                    <img src="/logo.png" onerror="this.style.display='none'; document.getElementById('fbLogoAuth').classList.remove('hidden-view');" alt="Logo">
+                    <div id="fbLogoAuth" class="auth-logo-fallback hidden-view"></div>
+                </div>
+            </div>
+            <h2 id="formTitle">Sign In</h2>
+            
+            <form id="identityForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group hidden-view" id="nameFieldGroup"><label>Full Name</label><input type="text" id="regName"></div>
+                <div class="form-group hidden-view" id="roleFieldGroup">
+                    <label>Workspace Privilege</label>
+                    <select id="regRole">
+                        <option value="employee">Standard Employee</option>
+                        <option value="admin">System Administrator</option>
+                    </select>
+                </div>
+                
+                <div class="form-group hidden-view" id="phoneFieldGroup">
+                    <label>Mobile Phone Number</label>
+                    <input type="tel" id="regPhone" value="+91" pattern="^\+91\d{10}$" title="Phone number must begin with +91 followed by exactly 10 digits.">
+                </div>
+
+                <div class="form-group"><label>Corporate Email</label><input type="email" id="authEmail" required></div>
+                
+                <div class="form-group hidden-view" id="otpFieldGroup"><label style="color:var(--danger)">Enter Live SMS OTP Token</label><input type="text" id="authOtp" maxlength="6"></div>
+
+                <div class="form-group" id="passwordFieldGroup"><label id="passLabel">Password</label><input type="password" id="authPassword" autocomplete="current-password"></div>
+                
+                <button type="submit" class="primary-btn" id="submitBtn">Access Workspace</button>
+            </form>
+
+            <div class="auth-toggle-link" id="authToggleText" onclick="setAuthMode('register')">Don't have an account? Register here.</div>
+            <div class="auth-toggle-link" id="forgotToggleText" style="color:var(--danger)" onclick="setAuthMode('forgot')">Forgot password? Reset via OTP</div>
+        </div>
+    </div>
+
+    <div class="dashboard-container hidden-view" id="dashboardScreen">
+        <div class="metric-grid">
+            <div class="metric-box present"><span class="metric-title">Days Present</span><div class="metric-val" id="reportPresent">0</div></div>
+            <div class="metric-box late"><span class="metric-title">Late Arrivals</span><div class="metric-val" id="reportLate">0</div></div>
+            <div class="metric-box leave"><span class="metric-title">Approved Leaves</span><div class="metric-val" id="reportLeave">0</div></div>
+        </div>
+
+        <div class="grid-layout">
+            <div class="card" id="clockingCard">
+                <h3>Attendance Terminal</h3>
+                <div class="clock-display" id="liveDigitalClock">00:00:00</div>
+                <div class="btn-row">
+                    <button class="action-btn btn-in" onclick="executeClockAction('Clock In')">Clock In</button>
+                    <button class="action-btn btn-out" onclick="executeClockAction('Clock Out')">Clock Out</button>
+                </div>
+            </div>
+
+            <div class="card" id="leaveFormCard">
+                <h3>Request Absence / Leave</h3>
+                <form onsubmit="handleLeaveSubmit(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:0;">
+                        <div class="form-group" style="margin-bottom:12px;"><label>Start Date</label><input type="date" id="leaveStart" required></div>
+                        <div class="form-group" style="margin-bottom:12px;"><label>End Date</label><input type="date" id="leaveEnd" required></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:16px;"><label>Reason for Absence</label><input type="text" id="leaveReason" required></div>
+                    <button type="submit" class="primary-btn">Submit Absence Request</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="table-responsive hidden-view" id="adminLeaveSection">
+            <h3 style="color: var(--danger); font-size:16px; margin-bottom:16px;">Pending Corporate Absences Approval Control</h3>
+            <table>
+                <thead><tr><th>Employee</th><th>Duration</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="adminLeaveTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-responsive">
+            <h3 id="ledgerTitle" style="color: var(--primary-navy); font-size:16px; margin-bottom:16px;">Your Workspace Logs</h3>
+            <table>
+                <thead><tr><th>Employee</th><th>Date</th><th>Clock In</th><th>Clock Out</th><th>Status</th></tr></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer id="corporateFooter" class="hidden-view">
+        <div class="footer-directory-grid">
+            <div class="footer-col">
+                <h4>Executive Office</h4>
+                <p><b>CEO Escalations Hub</b><br>For direct corporate compliance grievances.<br><a href="mailto:ceo@DC.com">ceo@DC.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Human Resources</h4>
+                <p><b>HR Operations Desk</b><br>Absence tracking audits & salary anomalies.<br><a href="tel:+919876543210">+91 98765-43210</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Facilities & Food</h4>
+                <p><b>Pantry Executive</b><br>Refreshments & corporate desk delivery support.<br>Intercom Extension: <b>Line 404</b></p>
+            </div>
+            <div class="footer-col">
+                <h4>Corporate Address</h4>
+                <p>New Delhi Central Hub<br>Coordinates Verification Area<br>Delhi, India</p>
+            </div>
+        </div>
+        <div class="footer-meta-row">
+            <div class="footer-stamp-area">
+                <img src="/logo.png" class="footer-stamp-logo" onerror="this.style.display='none';" alt="">
+                <span>DC Ventures Retail LLP © 2026</span>
+            </div>
+            <div>Enterprise Administration Dashboard Engine v2.1.0</div>
+        </div>
+    </footer>
+
+    <script>
+        let currentMode = 'login';
+        let currentUser = null;
+
+        setInterval(() => {
+            const clock = document.getElementById('liveDigitalClock');
+            if(clock) clock.innerText = new Date().toTimeString().split(' ')[0];
+        }, 1000);
+
+        function toggleProfileDropdown(e) {
+            e.stopPropagation();
+            document.getElementById('profileMenuDropdown').classList.toggle('active');
+        }
+
+        window.addEventListener('click', () => {
+            document.getElementById('profileMenuDropdown').classList.remove('active');
+        });
+        document.getElementById('profileMenuDropdown').addEventListener('click', (e) => e.stopPropagation());
+
+        function setAuthMode(mode) {
+            currentMode = mode;
+            
+            document.getElementById('nameFieldGroup').classList.add('hidden-view');
+            document.getElementById('roleFieldGroup').classList.add('hidden-view');
+            document.getElementById('phoneFieldGroup').classList.add('hidden-view');
+            document.getElementById('otpFieldGroup').classList.add('hidden-view');
+            document.getElementById('passwordFieldGroup').classList.remove('hidden-view');
+            
+            document.getElementById('regName').required = false;
+            document.getElementById('regPhone').required = false;
+            document.getElementById('authPassword').required = true;
+            
+            document.getElementById('authToggleText').classList.remove('hidden-view');
+            document.getElementById('forgotToggleText').classList.remove('hidden-view');
+
+            if (mode === 'login') {
+                document.getElementById('formTitle').innerText = "Sign In";
+                document.getElementById('passLabel').innerText = "Password";
+                document.getElementById('submitBtn').innerText = "Access Workspace";
+                document.getElementById('authToggleText').innerText = "Don't have an account? Register here.";
+                document.getElementById('authToggleText').onclick = () => setAuthMode('register');
+            } 
+            else if (mode === 'register') {
+                document.getElementById('formTitle').innerText = "Create Account";
+                document.getElementById('passLabel').innerText = "Choose Password";
+                document.getElementById('submitBtn').innerText = "Register Profile";
+                document.getElementById('nameFieldGroup').classList.remove('hidden-view');
+                document.getElementById('roleFieldGroup').classList.remove('hidden-view');
+                document.getElementById('phoneFieldGroup').classList.remove('hidden-view');
+                document.getElementById('regName').required = true;
+                document.getElementById('regPhone').required = true;
+                document.getElementById('regRole').value = 'employee';
+                document.getElementById('authToggleText').innerText = "Already have an account? Sign in here.";
+                document.getElementById('authToggleText').onclick = () => setAuthMode('login');
+            } 
+            else if (mode === 'forgot') {
+                document.getElementById('formTitle').innerText = "Reset Request";
+                document.getElementById('passwordFieldGroup').classList.add('hidden-view');
+                document.getElementById('authPassword').required = false;
+                document.getElementById('submitBtn').innerText = "Request Live SMS OTP";
+                document.getElementById('forgotToggleText').classList.add('hidden-view');
+                document.getElementById('authToggleText').innerText = "Back to Sign In";
+                document.getElementById('authToggleText').onclick = () => setAuthMode('login');
+            }
+            else if (mode === 'otp_verify') {
+                document.getElementById('formTitle').innerText = "Verify Mobile Code";
+                document.getElementById('otpFieldGroup').classList.remove('hidden-view');
+                document.getElementById('passwordFieldGroup').classList.remove('hidden-view');
+                document.getElementById('passLabel').innerText = "Setup New Password";
+                document.getElementById('submitBtn').innerText = "Update Password & Save";
+                document.getElementById('forgotToggleText').classList.add('hidden-view');
+                document.getElementById('authToggleText').innerText = "Cancel Reset";
+                document.getElementById('authToggleText').onclick = () => setAuthMode('login');
+            }
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            
+            if (currentMode === 'login') {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+                if (!response.ok) return alert(data.error);
+
+                currentUser = data;
+                document.getElementById('authScreen').classList.add('hidden-view');
+                document.getElementById('headerProfile').classList.remove('hidden-view');
+                document.getElementById('dashboardScreen').classList.remove('hidden-view');
+                document.getElementById('corporateFooter').classList.remove('hidden-view');
+                
+                document.getElementById('welcomeTextName').innerText = currentUser.name;
+                document.getElementById('welcomeTextRole').innerText = currentUser.role === 'admin' ? 'System Administrator' : 'Corporate Team Member';
+                document.getElementById('avatarInitials').innerText = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+                if(currentUser.role === 'admin') {
+                    document.getElementById('clockingCard').classList.add('hidden-view');
+                    document.getElementById('leaveFormCard').classList.add('hidden-view');
+                    document.getElementById('adminLeaveSection').classList.remove('hidden-view');
+                    document.getElementById('ledgerTitle').innerText = "Global Enterprise Ledger Master";
+                    fetchAdminLeaves();
+                } else {
+                    document.getElementById('clockingCard').classList.remove('hidden-view');
+                    document.getElementById('leaveFormCard').classList.remove('hidden-view');
+                    document.getElementById('adminLeaveSection').classList.add('hidden-view');
+                    document.getElementById('ledgerTitle').innerText = "Your Workspace Logs";
+                }
+                fetchLogsLedger();
+            } 
+            else if (currentMode === 'register') {
+                const name = document.getElementById('regName').value;
+                const role = document.getElementById('regRole').value;
+                const phone = document.getElementById('regPhone').value;
+
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password, role })
+                });
+                const data = await response.json();
+                if (!response.ok) return alert(data.error);
+                alert(data.message);
+                setAuthMode('login');
+            }
+            else if (currentMode === 'forgot') {
+                const response = await fetch('/api/auth/forgot-password-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await response.json();
+                if (!response.ok) return alert(data.error);
+                
+                alert(data.message);
+                setAuthMode('otp_verify');
+            }
+            else if (currentMode === 'otp_verify') {
+                const otp = document.getElementById('authOtp').value;
+                const response = await fetch('/api/auth/reset-password-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, otp, newPassword: password })
+                });
+                const data = await response.json();
+                if (!response.ok) return alert(data.error);
+                
+                alert(data.message);
+                setAuthMode('login');
+            }
+        }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            const oldPassword = document.getElementById('oldPass').value;
+            const newPassword = document.getElementById('newPass').value;
+
+            const response = await fetch('/api/auth/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: currentUser.email, oldPassword, newPassword })
+            });
+            const data = await response.json();
+            alert(data.message || data.error);
+            if(response.ok) {
+                e.target.reset();
+                document.getElementById('profileMenuDropdown').classList.remove('active');
+            }
+        }
+
+        async function fetchLogsLedger() {
+            const response = await fetch('/api/attendance/logs');
+            const logs = await response.json();
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            const displayLogs = currentUser.role === 'admin' ? logs : logs.filter(l => l.employeeName === currentUser.name);
+            let presentCount = 0, lateCount = 0, leaveCount = 0;
+
+            displayLogs.forEach(log => {
+                if(log.status === 'Present') presentCount++;
+                if(log.status === 'Late') lateCount++;
+                if(log.status === 'Leave Approved') leaveCount++;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${log.employeeName}</td>
+                    <td>${log.date}</td>
+                    <td>${log.clockInTime}</td>
+                    <td>${log.clockOutTime}</td>
+                    <td><span class="badge badge-${log.status.toLowerCase().replace(' ', '')}">${log.status}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('reportPresent').innerText = presentCount;
+            document.getElementById('reportLate').innerText = lateCount;
+            document.getElementById('reportLeave').innerText = leaveCount;
+        }
+
+        async function handleLeaveSubmit(e) {
+            e.preventDefault();
+            const response = await fetch('/api/leave/request', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    employeeName: currentUser.name,
+                    employeeEmail: currentUser.email,
+                    startDate: document.getElementById('leaveStart').value,
+                    endDate: document.getElementById('leaveEnd').value,
+                    reason: document.getElementById('leaveReason').value
+                })
+            });
+            const data = await response.json();
+            alert(data.message || data.error);
+            if(response.ok) e.target.reset();
+        }
+
+        async function fetchAdminLeaves() {
+            const response = await fetch('/api/leave/list');
+            const leaves = await response.json();
+            const tbody = document.getElementById('adminLeaveTableBody');
+            tbody.innerHTML = '';
+
+            leaves.forEach(leave => {
+                const tr = document.createElement('tr');
+                const actionBtn = leave.status === 'Pending' 
+                    ? `<button class="btn-approve" onclick="approveLeave('${leave._id}')">Approve</button>` 
+                    : `🟢 Logged`;
+
+                tr.innerHTML = `
+                    <td><b>${leave.employeeName}</b></td>
+                    <td>${leave.startDate} to ${leave.endDate}</td>
+                    <td>"${leave.reason}"</td>
+                    <td><span class="badge badge-${leave.status === 'Pending' ? 'late' : 'leave'}">${leave.status}</span></td>
+                    <td>${actionBtn}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function approveLeave(leaveId) {
+            const response = await fetch('/api/leave/approve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ leaveId })
+            });
+            const data = await response.json();
+            alert(data.message || data.error);
+            fetchAdminLeaves();
+            fetchLogsLedger();
+        }
+
+        async function executeClockAction(type) {
+            if (type === 'Clock Out') { return sendClockRequest(type, null, null); }
+            if (!navigator.geolocation) return alert("Geolocation not supported.");
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => sendClockRequest(type, pos.coords.latitude, pos.coords.longitude),
+                () => alert("Location blocked. Access required.")
+            );
+        }
+
+        async function sendClockRequest(type, lat, lon) {
+            const endpoint = type === 'Clock In' ? '/api/attendance/clockin' : '/api/attendance/clockout';
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ employeeName: currentUser.name, latitude: lat, longitude: lon })
+            });
+            const data = await response.json();
+            if(!response.ok) return alert(data.error);
+            alert(data.message);
+            fetchLogsLedger();
+        }
+
+        function uiLogout() { window.location.reload(); }
+    </script>
+</body>
+</html>
